@@ -15,11 +15,9 @@ function createKeycapTexture(item: ToolkitItem): THREE.CanvasTexture {
   canvas.height = 256;
   const ctx = canvas.getContext("2d")!;
 
-  // Base fill
   ctx.fillStyle = item.color;
   ctx.fillRect(0, 0, 256, 256);
 
-  // Subtle top-down highlight gradient for sculpted keycap look
   const grad = ctx.createLinearGradient(0, 0, 0, 256);
   grad.addColorStop(0, "rgba(255,255,255,0.22)");
   grad.addColorStop(0.55, "rgba(255,255,255,0.03)");
@@ -27,21 +25,18 @@ function createKeycapTexture(item: ToolkitItem): THREE.CanvasTexture {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
 
-  // Inner rounded dish border
   ctx.strokeStyle = "rgba(255,255,255,0.22)";
   ctx.lineWidth = 6;
   ctx.beginPath();
   ctx.roundRect(20, 20, 216, 216, 28);
   ctx.stroke();
 
-  // Main abbr
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 76px 'JetBrains Mono', monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(item.abbr, 128, 120);
 
-  // Key hint corner label
   ctx.fillStyle = "rgba(255,255,255,0.72)";
   ctx.font = "600 28px 'JetBrains Mono', monospace";
   ctx.fillText(`[${item.keyHint}]`, 128, 198);
@@ -70,6 +65,13 @@ function drawSevenSegment(canvas: HTMLCanvasElement, count: number): void {
   ctx.fillText(text.split("").join(" "), canvas.width / 2, canvas.height / 2 + 2);
 }
 
+function getCameraZForViewport(w: number, h: number): number {
+  const aspect = w / Math.max(h, 1);
+  if (aspect >= 1.1) return 11.5;
+  // Pull camera back on portrait mobile viewports so all 6 columns fit inside 360px+ width
+  return Math.min(18.5, Math.max(12.2, 7.6 / Math.max(aspect, 0.42)));
+}
+
 export function Keyboard3DScene() {
   const mountRef = useRef<HTMLDivElement>(null);
   const { activeSkill, setActiveSkill, pressCount, incrementPress, reduceMotion } =
@@ -94,7 +96,6 @@ export function Keyboard3DScene() {
   const displayCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const displayTexRef = useRef<THREE.CanvasTexture | null>(null);
 
-  // Update 7-segment display whenever pressCount changes
   useEffect(() => {
     if (displayCanvasRef.current && displayTexRef.current) {
       drawSevenSegment(displayCanvasRef.current, pressCount);
@@ -108,13 +109,12 @@ export function Keyboard3DScene() {
 
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(
-      36,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      100,
-    );
-    camera.position.set(0, 1.4, 11.5);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const baseCamZ = { value: getCameraZForViewport(w, h) };
+
+    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+    camera.position.set(0, 1.4, baseCamZ.value);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -122,12 +122,11 @@ export function Keyboard3DScene() {
       powerPreference: "high-performance",
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(w, h);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    // Studio Lighting
     const ambient = new THREE.AmbientLight(0xffffff, 1.15);
     scene.add(ambient);
 
@@ -145,17 +144,15 @@ export function Keyboard3DScene() {
     fillLight.position.set(-6, -2, 5);
     scene.add(fillLight);
 
-    // Keyboard Root Group (choreographed by GSAP ScrollTrigger)
     const kbGroup = new THREE.Group();
     scene.add(kbGroup);
 
-    const isMobile = window.innerWidth < 1024;
-    const baseScale = isMobile ? 0.62 : 0.94;
+    const isMobile = w < 1024;
+    const baseScale = isMobile ? 0.76 : 0.94;
     kbGroup.scale.setScalar(baseScale);
-    kbGroup.position.set(isMobile ? 0 : 2.15, isMobile ? -1.45 : -0.1, 0);
-    kbGroup.rotation.set(0.68, -0.34, 0.16);
+    kbGroup.position.set(isMobile ? 0 : 2.15, isMobile ? -0.95 : -0.1, 0);
+    kbGroup.rotation.set(0.68, isMobile ? -0.16 : -0.34, isMobile ? 0.08 : 0.16);
 
-    // Matte Dark Chassis
     const chassisGeo = new THREE.BoxGeometry(6.3, 0.56, 4.35);
     const chassisMat = new THREE.MeshStandardMaterial({
       color: 0x11141c,
@@ -168,7 +165,6 @@ export function Keyboard3DScene() {
     chassis.castShadow = true;
     kbGroup.add(chassis);
 
-    // Inner Switch Plate
     const plateGeo = new THREE.BoxGeometry(5.85, 0.12, 3.9);
     const plateMat = new THREE.MeshStandardMaterial({
       color: 0x07090e,
@@ -179,7 +175,6 @@ export function Keyboard3DScene() {
     plate.position.y = 0.08;
     kbGroup.add(plate);
 
-    // 7-segment display on front face of chassis
     const dispCanvas = document.createElement("canvas");
     dispCanvas.width = 512;
     dispCanvas.height = 110;
@@ -197,7 +192,6 @@ export function Keyboard3DScene() {
     dispMesh.position.set(-1.55, -0.18, 2.185);
     kbGroup.add(dispMesh);
 
-    // Build 24 3D Sculpted Keycaps (6 cols x 4 rows)
     const keyMeshes: {
       mesh: THREE.Mesh;
       item: ToolkitItem;
@@ -218,7 +212,6 @@ export function Keyboard3DScene() {
       const col = idx % cols;
       const row = Math.floor(idx / cols);
 
-      // Tapered 4-sided frustum rotated 45deg -> sculpted square keycap!
       const capGeo = new THREE.CylinderGeometry(0.37, 0.45, 0.42, 4, 1);
       capGeo.rotateY(Math.PI / 4);
       capGeo.computeVertexNormals();
@@ -234,7 +227,6 @@ export function Keyboard3DScene() {
         metalness: 0.08,
       });
 
-      // Top face sits nicely on a crisp plane slightly inset over the frustum
       const capMesh = new THREE.Mesh(capGeo, sideMat);
       capMesh.castShadow = true;
       capMesh.receiveShadow = true;
@@ -261,11 +253,11 @@ export function Keyboard3DScene() {
       });
     });
 
-    // Scroll-driven choreography matching nareshkhatri.dev
     const scrollState = { levitate: 0 };
     const pointerParallax = { x: 0, y: 0 };
     let hoveredIdx: number | null = null;
 
+    // Scroll choreography with crisp mobile visibility fade over text-heavy sections
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: "#portfolio-scroll-root",
@@ -275,84 +267,94 @@ export function Keyboard3DScene() {
       },
     });
 
-    // 1) Hero -> Toolkit center showcase
-    tl.to(kbGroup.position, {
-      x: isMobile ? 0 : 1.3,
-      y: isMobile ? -0.8 : -0.15,
-      z: isMobile ? -1.0 : 0.4,
-      duration: 1,
-    })
-      .to(
-        kbGroup.rotation,
-        {
-          x: 0.72,
-          y: -0.22,
-          z: 0.1,
-          duration: 1,
-        },
-        "<",
-      )
-      // 2) Toolkit -> Experience (subtle centered backdrop)
-      .to(kbGroup.position, {
-        x: 0,
-        y: -0.35,
-        z: -1.6,
+    if (isMobile) {
+      // Mobile: Hero -> subtle fade over About -> center stage in Toolkit -> subtle fade over Experience/Projects/Beyond/Academics -> Contact bottom stage
+      tl.to(container, { opacity: 0.14, duration: 0.45 })
+        .to(kbGroup.position, { x: 0, y: -0.25, z: -0.5, duration: 0.55 }, "<")
+        .to(container, { opacity: 0.96, duration: 0.35 })
+        .to(kbGroup.position, { x: 0, y: -0.35, z: 0.1, duration: 0.65 }, "<")
+        .to(kbGroup.rotation, { x: 0.72, y: -0.1, z: 0.04, duration: 0.65 }, "<")
+        .to(container, { opacity: 0.12, duration: 0.4 })
+        .to(kbGroup.position, { x: 0, y: 0.1, z: -1.8, duration: 1.5 }, "<")
+        .to(container, { opacity: 0.95, duration: 0.45 })
+        .to(kbGroup.position, { x: 0, y: -1.35, z: 0.1, duration: 0.8 }, "<")
+        .to(kbGroup.rotation, { x: 0.64, y: -0.16, z: 0.08, duration: 0.8 }, "<")
+        .to(scrollState, { levitate: 1, duration: 0.9 }, "<");
+    } else {
+      tl.to(kbGroup.position, {
+        x: 1.3,
+        y: -0.15,
+        z: 0.4,
         duration: 1,
       })
-      .to(
-        kbGroup.rotation,
-        {
-          x: 0.85,
-          y: 0.08,
-          z: -0.05,
+        .to(
+          kbGroup.rotation,
+          {
+            x: 0.72,
+            y: -0.22,
+            z: 0.1,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(kbGroup.position, {
+          x: 0,
+          y: -0.35,
+          z: -1.6,
           duration: 1,
-        },
-        "<",
-      )
-      // 3) Experience -> Projects / Beyond Code (soft offset)
-      .to(kbGroup.position, {
-        x: isMobile ? 0 : -1.8,
-        y: 0.1,
-        z: -2.2,
-        duration: 1.3,
-      })
-      .to(
-        kbGroup.rotation,
-        {
-          x: 0.62,
-          y: 0.32,
-          z: -0.14,
+        })
+        .to(
+          kbGroup.rotation,
+          {
+            x: 0.85,
+            y: 0.08,
+            z: -0.05,
+            duration: 1,
+          },
+          "<",
+        )
+        .to(kbGroup.position, {
+          x: -1.8,
+          y: 0.1,
+          z: -2.2,
           duration: 1.3,
-        },
-        "<",
-      )
-      // 4) Contact section (Right column with levitating keycaps!)
-      .to(kbGroup.position, {
-        x: isMobile ? 0 : 2.15,
-        y: isMobile ? -1.4 : -0.2,
-        z: isMobile ? -1.2 : 0.2,
-        duration: 1.2,
-      })
-      .to(
-        kbGroup.rotation,
-        {
-          x: 0.66,
-          y: -0.36,
-          z: 0.18,
+        })
+        .to(
+          kbGroup.rotation,
+          {
+            x: 0.62,
+            y: 0.32,
+            z: -0.14,
+            duration: 1.3,
+          },
+          "<",
+        )
+        .to(kbGroup.position, {
+          x: 2.15,
+          y: -0.2,
+          z: 0.2,
           duration: 1.2,
-        },
-        "<",
-      )
-      .to(
-        scrollState,
-        {
-          levitate: 1,
-          duration: 1,
-        },
-        "<",
-      );
+        })
+        .to(
+          kbGroup.rotation,
+          {
+            x: 0.66,
+            y: -0.36,
+            z: 0.18,
+            duration: 1.2,
+          },
+          "<",
+        )
+        .to(
+          scrollState,
+          {
+            levitate: 1,
+            duration: 1,
+          },
+          "<",
+        );
+    }
 
-    // Raycaster for pointer interaction without blocking DOM clicks
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
 
@@ -383,6 +385,7 @@ export function Keyboard3DScene() {
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       pointerParallax.x = (e.clientX / window.innerWidth - 0.5) * 0.14;
       pointerParallax.y = (e.clientY / window.innerHeight - 0.5) * 0.1;
 
@@ -411,6 +414,11 @@ export function Keyboard3DScene() {
         hit.mesh.position.y = hit.baseY - 0.16;
         stateRef.current.setActiveSkill(hit.item);
         stateRef.current.incrementPress(hit.idx % 7);
+        if (e.pointerType !== "mouse") {
+          window.setTimeout(() => {
+            if (hoveredIdx === hit.idx) hoveredIdx = null;
+          }, 260);
+        }
       }
     };
 
@@ -441,13 +449,17 @@ export function Keyboard3DScene() {
     window.addEventListener("keydown", onKeyDown);
 
     const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const nw = window.innerWidth;
+      const nh = window.innerHeight;
+      baseCamZ.value = getCameraZForViewport(nw, nh);
+      camera.aspect = nw / Math.max(nh, 1);
+      camera.position.z = baseCamZ.value;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(nw, nh);
+      ScrollTrigger.refresh();
     };
     window.addEventListener("resize", onResize);
 
-    // Animation loop
     let rafId = 0;
     const clock = new THREE.Clock();
 
@@ -456,14 +468,13 @@ export function Keyboard3DScene() {
       const elapsed = clock.getElapsedTime();
       const rm = stateRef.current.reduceMotion;
 
-      // Subtle pointer parallax on camera
       if (!rm) {
         camera.position.x += (pointerParallax.x - camera.position.x) * 0.06;
         camera.position.y += (1.4 - pointerParallax.y - camera.position.y) * 0.06;
+        camera.position.z += (baseCamZ.value - camera.position.z) * 0.08;
         camera.lookAt(0, 0, 0);
       }
 
-      // Animate keycap spring press & levitate in Contact section
       keyMeshes.forEach((k) => {
         const isActive = hoveredIdx === k.idx || stateRef.current.activeName === k.item.name;
         const levitateLift =

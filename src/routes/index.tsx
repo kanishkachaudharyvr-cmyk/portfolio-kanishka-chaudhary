@@ -48,6 +48,8 @@ function PortfolioShell() {
     const lenis = new Lenis({
       duration: 1.15,
       smoothWheel: true,
+      syncTouch: false,
+      touchMultiplier: 1,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

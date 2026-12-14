@@ -145,14 +145,14 @@ export function ContactFooter() {
             </p>
 
             {/* Direct Contact Details */}
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
                 onClick={() => soundEngine.playClick()}
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-foreground transition hover:border-foreground/35"
+                className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-foreground transition hover:border-foreground/35"
               >
-                <Mail className="h-3.5 w-3.5 text-amber-500" />
-                {CONTACT_INFO.email}
+                <Mail className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                <span className="truncate">{CONTACT_INFO.email}</span>
               </a>
               <button
                 type="button"
@@ -228,7 +228,7 @@ export function ContactFooter() {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your Name"
-                          className="w-full rounded-[7px] border border-input bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/60"
+                          className="w-full rounded-[7px] border border-input bg-surface px-3.5 py-2.5 text-base text-foreground outline-none placeholder:text-muted-foreground/60 sm:text-sm"
                         />
                       </GlowField>
                     </div>
@@ -249,7 +249,7 @@ export function ContactFooter() {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.com"
-                          className="w-full rounded-[7px] border border-input bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/60"
+                          className="w-full rounded-[7px] border border-input bg-surface px-3.5 py-2.5 text-base text-foreground outline-none placeholder:text-muted-foreground/60 sm:text-sm"
                         />
                       </GlowField>
                     </div>
@@ -272,7 +272,7 @@ export function ContactFooter() {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Tell me about the internship, product idea, or invite..."
-                        className="w-full resize-y rounded-[7px] border border-input bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none placeholder:text-muted-foreground/60"
+                        className="w-full resize-y rounded-[7px] border border-input bg-surface px-3.5 py-2.5 text-base text-foreground outline-none placeholder:text-muted-foreground/60 sm:text-sm"
                       />
                     </GlowField>
                   </div>
@@ -313,13 +313,13 @@ export function ContactFooter() {
             )}
           </div>
 
-          {/* Open right stage for the fixed levitating 3D Three.js Keyboard */}
-          <div className="hidden min-h-[380px] lg:block" />
+          {/* Open stage for the fixed levitating 3D Three.js Keyboard */}
+          <div className="h-[230px] sm:h-[280px] lg:h-[380px]" />
         </div>
       </div>
 
       {/* 3-Zone Footer Bar matching nareshkhatri.dev step_47.png */}
-      <div className="mt-20 border-t border-border bg-card/75 px-4 py-6 backdrop-blur-md sm:px-6 lg:px-8">
+      <div className="mt-8 border-t border-border bg-card/75 px-4 py-6 backdrop-blur-md sm:px-6 lg:mt-20 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-xs text-muted-foreground">
             © 2026 Kanishka Chaudhary. Crafted in Mumbai.

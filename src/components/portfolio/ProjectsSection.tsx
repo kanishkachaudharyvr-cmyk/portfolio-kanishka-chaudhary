@@ -40,27 +40,29 @@ export function ProjectsSection() {
               />
 
               {/* Floating Inset App Frame */}
-              <div className="absolute inset-x-5 top-5 bottom-0 overflow-hidden rounded-t-xl border border-white/20 bg-[#0b101b]/95 p-4 text-white shadow-2xl transition duration-300 group-hover:-translate-y-0.5">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                  <div className="flex items-center gap-1.5">
+              <div className="absolute inset-x-3 top-3 bottom-0 overflow-hidden rounded-t-xl border border-white/20 bg-[#0b101b]/95 p-3 text-white shadow-2xl transition duration-300 group-hover:-translate-y-0.5 sm:inset-x-5 sm:top-5 sm:p-4">
+                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 sm:pb-2.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-rose-400/80" />
                     <span className="h-2 w-2 rounded-full bg-amber-400/80" />
                     <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
                   </div>
-                  <span className="flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10px] text-white/80">
-                    <Globe className="h-2.5 w-2.5" />
-                    {project.domain}
+                  <span className="flex max-w-[175px] items-center gap-1 truncate rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[10px] text-white/80 sm:max-w-none">
+                    <Globe className="h-2.5 w-2.5 shrink-0" />
+                    <span className="truncate">{project.domain}</span>
                   </span>
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-3 sm:mt-4">
                   <span className="font-mono text-[10px] uppercase tracking-widest text-amber-300">
                     {project.role}
                   </span>
-                  <div className="mt-1 font-display text-xl font-bold tracking-tight sm:text-2xl">
+                  <div className="mt-0.5 font-display text-lg font-bold tracking-tight sm:mt-1 sm:text-2xl">
                     {project.name}
                   </div>
-                  <p className="mt-1 text-xs text-slate-300">{project.tagline}</p>
+                  <p className="mt-0.5 line-clamp-1 text-xs text-slate-300 sm:mt-1">
+                    {project.tagline}
+                  </p>
                 </div>
               </div>
 

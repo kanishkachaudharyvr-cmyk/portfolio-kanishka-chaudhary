@@ -74,9 +74,9 @@ export function ToolkitSection() {
           </div>
         </div>
 
-        {/* Left Floating Readout + Right Open Stage for the 3D WebGL Keyboard */}
-        <div className="mt-10 grid min-h-[340px] items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="glass-panel rounded-2xl border border-border p-6 text-center lg:text-left">
+        {/* Left Floating Readout + Open Stage for the 3D WebGL Keyboard */}
+        <div className="mt-8 grid items-center gap-6 sm:mt-10 lg:min-h-[340px] lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
+          <div className="glass-panel rounded-2xl border border-border p-5 text-center sm:p-6 lg:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
               <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                 {activeSkill ? activeSkill.category : "Interactive 3D Deck"}
@@ -91,11 +91,11 @@ export function ToolkitSection() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.22 }}
-              className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+              className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-4xl"
             >
               {activeSkill ? activeSkill.name : "Explore my skills"}
             </motion.h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:mt-2.5 sm:text-base">
               {activeSkill
                 ? activeSkill.note
                 : "Hover, tap, or press a keycap on the 3D keyboard to inspect my engineering, AI workflow, and creative craft stack."}
@@ -105,13 +105,13 @@ export function ToolkitSection() {
               <span>
                 {activeSkill
                   ? `Shortcut key: [${activeSkill.keyHint}]`
-                  : "Press any highlighted key [A–Z / 0–9]"}
+                  : "Tap a keycap below or press [A–Z]"}
               </span>
             </div>
           </div>
 
-          {/* Transparent stage letting the scroll-choreographed Three.js keyboard sit center-right */}
-          <div className="hidden min-h-[300px] lg:block" />
+          {/* Dedicated stage letting the scroll-choreographed Three.js keyboard sit cleanly on both mobile and desktop */}
+          <div className="h-[240px] sm:h-[280px] lg:h-[320px]" />
         </div>
 
         {/* Complete Kinetic Pill Strip for all 33 tools & disciplines */}

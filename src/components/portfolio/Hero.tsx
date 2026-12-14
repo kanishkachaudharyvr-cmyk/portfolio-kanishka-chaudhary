@@ -30,16 +30,16 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative z-20 flex min-h-screen flex-col justify-between overflow-hidden pt-24 pb-10 sm:pt-28"
+      className="relative z-20 flex min-h-screen flex-col justify-between overflow-hidden pt-20 pb-8 sm:pt-28 sm:pb-10"
     >
-      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8">
+      <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-6 px-4 sm:gap-10 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8">
         {/* Left Column — Exact nareshkhatri.dev Hero hierarchy */}
         <div className="flex flex-col items-start">
           <motion.p
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="text-base font-medium text-muted-foreground sm:text-lg"
+            className="text-sm font-medium text-muted-foreground sm:text-lg"
           >
             Hi, I am
           </motion.p>
@@ -48,7 +48,7 @@ export function Hero() {
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.06 }}
-            className="mt-2 font-display text-[clamp(2.65rem,6.4vw,5.4rem)] font-bold leading-[0.94] tracking-tight text-foreground"
+            className="mt-2 font-display text-[clamp(2.25rem,10.5vw,5.4rem)] font-bold leading-[0.95] tracking-tight text-foreground"
           >
             <span className="block">Kanishka</span>
             <span className="block">Chaudhary</span>
@@ -166,22 +166,22 @@ export function Hero() {
         </div>
 
         {/* Right Column — Dedicated space for the fixed Three.js 3D Keyboard */}
-        <div className="flex min-h-[260px] flex-col items-center justify-end pb-4 lg:min-h-[420px]">
-          <div className="pointer-events-none rounded-full border border-border bg-card/75 px-3.5 py-1.5 font-mono text-[11px] text-muted-foreground backdrop-blur-md">
+        <div className="flex min-h-[240px] flex-col items-center justify-end pb-2 sm:min-h-[300px] lg:min-h-[420px] lg:pb-4">
+          <div className="pointer-events-none max-w-full rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-center font-mono text-[11px] text-muted-foreground backdrop-blur-md">
             {activeSkill ? (
               <span>
                 <strong className="text-foreground">{activeSkill.name}</strong> — {activeSkill.note}
               </span>
             ) : (
-              <span>Hover or tap any 3D keycap — or press keys [A–Z]</span>
+              <span>Tap any 3D keycap or press [A–Z]</span>
             )}
           </div>
         </div>
       </div>
 
       {/* Quick Stats + Scroll Pill Indicator */}
-      <div className="mx-auto mt-10 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 border-t border-border pt-6 md:grid-cols-4">
+      <div className="mx-auto mt-6 w-full max-w-7xl px-4 sm:mt-10 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-2.5 border-t border-border pt-5 sm:gap-3 sm:pt-6 md:grid-cols-4">
           {QUICK_STATS.map((stat) => (
             <div key={stat.label} className="glass-panel rounded-xl border border-border px-4 py-3">
               <div className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">

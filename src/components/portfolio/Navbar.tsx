@@ -59,8 +59,8 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "border-b border-border bg-background/75 py-3 backdrop-blur-xl"
-            : "bg-transparent py-5"
+            ? "border-b border-border bg-background/80 py-2.5 backdrop-blur-xl sm:py-3"
+            : "bg-transparent py-3.5 sm:py-5"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -130,7 +130,7 @@ export function Navbar() {
                     initial={{ opacity: 0, y: 6, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                    className="absolute right-0 mt-2 w-64 rounded-xl border border-border bg-card p-3.5 text-xs shadow-xl backdrop-blur-xl"
+                    className="absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-card p-3.5 text-xs shadow-xl backdrop-blur-xl"
                   >
                     <p className="font-medium text-foreground">
                       Warning: Light mode emits a gazillion lumens of pure radiance!
@@ -198,10 +198,10 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-background/95 px-6 pt-28 pb-10 backdrop-blur-2xl sm:px-12"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-background/95 px-5 pt-24 pb-8 backdrop-blur-2xl sm:px-12 sm:pt-28 sm:pb-10"
           >
             <div className="mx-auto w-full max-w-7xl">
-              <div className="flex flex-wrap gap-x-8 gap-y-4 sm:gap-x-12 sm:gap-y-6">
+              <div className="flex flex-col gap-y-3 sm:flex-row sm:flex-wrap sm:gap-x-12 sm:gap-y-6">
                 {NAV_LINKS.map((item, idx) => (
                   <motion.a
                     key={item.href}
@@ -214,7 +214,7 @@ export function Navbar() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: idx * 0.04 }}
-                    className="group font-display text-3xl font-bold uppercase tracking-tight text-muted-foreground/60 transition hover:text-foreground sm:text-5xl md:text-6xl"
+                    className="group font-display text-2xl font-bold uppercase tracking-tight text-muted-foreground/70 transition hover:text-foreground sm:text-5xl md:text-6xl"
                   >
                     <span className="border-b-4 border-transparent pb-1 transition-all group-hover:border-foreground">
                       {item.label}
