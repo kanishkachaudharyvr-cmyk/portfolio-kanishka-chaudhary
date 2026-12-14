@@ -29,47 +29,63 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ink: var(--ink);
-  --color-paper: var(--paper);
-  --color-cream: var(--cream);
-  --color-terracotta: var(--terracotta);
-  --color-sage: var(--sage);
-  --color-ochre: var(--ochre);
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter Tight", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --color-surface: var(--surface);
+  --color-brand: var(--brand);
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
   --radius: 0.75rem;
 
-  /* Soft pink & light blue editorial theme */
-  --paper: oklch(0.985 0.005 320);
-  --cream: oklch(0.965 0.018 340);
-  --ink: oklch(0.22 0.03 265);
-  --terracotta: oklch(0.78 0.11 350);   /* soft pink (primary) */
-  --sage: oklch(0.78 0.09 235);         /* light blue */
-  --ochre: oklch(0.86 0.06 230);        /* pale sky */
+  /* Light-first crisp editorial slate/paper palette inspired by nareshkhatri.dev */
+  --background: #f1f5f9;
+  --surface: #e8eef5;
+  --foreground: #090d16;
+  --card: #ffffff;
+  --card-foreground: #090d16;
+  --popover: #ffffff;
+  --popover-foreground: #090d16;
+  --primary: #090d16;
+  --primary-foreground: #f8fafc;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #090d16;
+  --muted: #e2e8f0;
+  --muted-foreground: #526075;
+  --accent: rgba(217, 119, 6, 0.12);
+  --accent-foreground: #090d16;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: rgba(9, 13, 22, 0.1);
+  --input: rgba(9, 13, 22, 0.14);
+  --ring: #090d16;
+  --brand: #d97706;
+}
 
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--ink);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--ink);
-  --primary: var(--terracotta);
-  --primary-foreground: var(--ink);
-  --secondary: var(--cream);
-  --secondary-foreground: var(--ink);
-  --muted: oklch(0.955 0.012 320);
-  --muted-foreground: oklch(0.5 0.03 265);
-  --accent: var(--ochre);
-  --accent-foreground: var(--ink);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.015 320);
-  --input: oklch(0.92 0.015 320);
-  --ring: var(--terracotta);
+.dark {
+  /* Deep space-navy dark theme matching nareshkhatri.dev */
+  --background: #060911;
+  --surface: #0b101d;
+  --foreground: #f8fafc;
+  --card: #0b101b;
+  --card-foreground: #f8fafc;
+  --popover: #0b101b;
+  --popover-foreground: #f8fafc;
+  --primary: #f8fafc;
+  --primary-foreground: #060911;
+  --secondary: #151c2c;
+  --secondary-foreground: #f8fafc;
+  --muted: #141b29;
+  --muted-foreground: #94a3b8;
+  --accent: rgba(245, 158, 11, 0.16);
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(248, 250, 252, 0.11);
+  --input: rgba(248, 250, 252, 0.15);
+  --ring: #f8fafc;
+  --brand: #f59e0b;
 }
 
 @layer base {
@@ -78,55 +94,58 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
   }
   ::selection {
-    background: var(--terracotta);
-    color: var(--paper);
+    background: var(--brand);
+    color: #ffffff;
   }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @utility font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50, "WONK" 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 @utility text-balance {
   text-wrap: balance;
 }
 
-@utility grain-bg {
+@utility glass-panel {
+  background-color: color-mix(in srgb, var(--color-card) 74%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility starfield-bg {
   background-image:
-    radial-gradient(oklch(0.72 0.13 75 / 0.06) 1px, transparent 1px),
-    radial-gradient(oklch(0.62 0.14 40 / 0.04) 1px, transparent 1px);
-  background-size: 32px 32px, 48px 48px;
-  background-position: 0 0, 16px 16px;
+    radial-gradient(1.2px 1.2px at 14% 22%, rgba(148, 163, 184, 0.35), transparent),
+    radial-gradient(1px 1px at 42% 68%, rgba(148, 163, 184, 0.28), transparent),
+    radial-gradient(1.4px 1.4px at 78% 18%, rgba(148, 163, 184, 0.32), transparent),
+    radial-gradient(1px 1px at 88% 76%, rgba(148, 163, 184, 0.28), transparent);
+  background-size: 280px 280px;
 }
 
-@utility link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  transition: background-size 0.35s ease;
-  &:hover {
-    background-size: 100% 1px;
-  }
-}
-
-@utility marquee {
-  animation: marquee 40s linear infinite;
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+.dark .starfield-bg {
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 22%, rgba(255, 255, 255, 0.32), transparent),
+    radial-gradient(1px 1px at 42% 68%, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(1.5px 1.5px at 78% 18%, rgba(255, 255, 255, 0.28), transparent),
+    radial-gradient(1px 1px at 88% 76%, rgba(255, 255, 255, 0.2), transparent);
+  background-size: 260px 260px;
 }
