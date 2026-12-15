@@ -130,10 +130,10 @@ export function Keyboard3DInline({ variant = "hero", className = "" }: Keyboard3
     window.addEventListener("resize", onResize);
 
     let rafId = 0;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
-    const animate = () => {
-      rafId = window.requestAnimationFrame(animate);
+    const renderFrame = () => {
       const elapsed = clock.getElapsedTime();
       const rm = stateRef.current.reduceMotion;
 
@@ -149,9 +149,33 @@ export function Keyboard3DInline({ variant = "hero", className = "" }: Keyboard3
 
       renderer.render(scene, camera);
     };
+
+    const animate = () => {
+      if (!isVisible) return;
+      rafId = window.requestAnimationFrame(animate);
+      renderFrame();
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = Boolean(entries[0]?.isIntersecting);
+        if (nextVisible === isVisible) return;
+        isVisible = nextVisible;
+        if (isVisible) {
+          animate();
+        } else {
+          window.cancelAnimationFrame(rafId);
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    io.observe(container);
+
+    renderFrame();
     animate();
 
     return () => {
+      io.disconnect();
       window.cancelAnimationFrame(rafId);
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("resize", onResize);
