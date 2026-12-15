@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { CONTACT_INFO } from "@/data/portfolio";
 import { soundEngine } from "@/lib/sound-effects";
+import { Keyboard3DInline } from "@/components/portfolio/Keyboard3DInline";
 
 const FOOTER_SOCIALS = [
   {
@@ -313,8 +314,10 @@ export function ContactFooter() {
             )}
           </div>
 
-          {/* Open stage for the fixed levitating 3D Three.js Keyboard */}
-          <div className="h-[230px] sm:h-[280px] lg:h-[380px]" />
+          {/* Inline mobile levitating 3D keyboard + open desktop stage */}
+          <div className="lg:h-[380px]">
+            <Keyboard3DInline variant="levitate" />
+          </div>
         </div>
       </div>
 

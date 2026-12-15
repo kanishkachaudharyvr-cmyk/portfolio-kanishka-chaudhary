@@ -4,6 +4,7 @@ import { FileText, Github, Instagram, Linkedin, BookOpen, Feather, AtSign } from
 import { HERO_BIO, QUICK_STATS, ROLE_PILLS, SOCIAL_LINKS } from "@/data/portfolio";
 import { usePortfolioUI } from "@/context/PortfolioUIContext";
 import { soundEngine } from "@/lib/sound-effects";
+import { Keyboard3DInline } from "@/components/portfolio/Keyboard3DInline";
 
 function SocialIcon({ label }: { label: string }) {
   if (label === "LinkedIn") return <Linkedin className="h-4 w-4" />;
@@ -64,7 +65,7 @@ export function Hero() {
             <span className="text-base font-medium text-muted-foreground sm:text-lg">
               Engineer. Builder. Storyteller.
             </span>
-            <span className="inline-flex h-7 items-center overflow-hidden rounded-full border border-border bg-card/85 px-3 backdrop-blur">
+            <span className="hidden h-7 items-center overflow-hidden rounded-full border border-border bg-card/85 px-3 backdrop-blur sm:inline-flex">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={ROLE_PILLS[activeRoleIdx]}
@@ -138,36 +139,39 @@ export function Hero() {
               View Resume
             </a>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <a
                 href="#contact"
                 onClick={() => soundEngine.playClick()}
-                className="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-border bg-card/85 px-4 text-sm font-medium text-foreground backdrop-blur transition hover:border-foreground/40"
+                className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-border bg-card/90 px-4 text-sm font-medium text-foreground backdrop-blur transition hover:border-foreground/40 sm:w-auto sm:flex-1"
               >
                 Let&apos;s Talk
               </a>
-              {SOCIAL_LINKS.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target={s.external ? "_blank" : undefined}
-                  rel={s.external ? "noreferrer" : undefined}
-                  onMouseEnter={() => soundEngine.playHover()}
-                  onClick={() => soundEngine.playClick()}
-                  aria-label={`${s.label} (${s.handle})`}
-                  title={`${s.label}: ${s.handle}`}
-                  className="grid h-10 w-10 place-items-center rounded-lg border border-border bg-card/85 text-foreground backdrop-blur transition hover:border-foreground/40 hover:bg-secondary"
-                >
-                  <SocialIcon label={s.label} />
-                </a>
-              ))}
+              <div className="grid grid-cols-6 gap-2 sm:flex sm:items-center">
+                {SOCIAL_LINKS.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target={s.external ? "_blank" : undefined}
+                    rel={s.external ? "noreferrer" : undefined}
+                    onMouseEnter={() => soundEngine.playHover()}
+                    onClick={() => soundEngine.playClick()}
+                    aria-label={`${s.label} (${s.handle})`}
+                    title={`${s.label}: ${s.handle}`}
+                    className="grid h-10 w-full place-items-center rounded-lg border border-border bg-card/90 text-foreground backdrop-blur transition hover:border-foreground/40 hover:bg-secondary sm:w-10"
+                  >
+                    <SocialIcon label={s.label} />
+                  </a>
+                ))}
+              </div>
             </div>
           </motion.div>
         </div>
 
-        {/* Right Column — Dedicated space for the fixed Three.js 3D Keyboard */}
-        <div className="flex min-h-[240px] flex-col items-center justify-end pb-2 sm:min-h-[300px] lg:min-h-[420px] lg:pb-4">
-          <div className="pointer-events-none max-w-full rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-center font-mono text-[11px] text-muted-foreground backdrop-blur-md">
+        {/* Right Column — Inline Three.js 3D Keyboard on Mobile, Desktop uses fixed ScrollTrigger canvas */}
+        <div className="flex flex-col items-center justify-end lg:min-h-[420px] lg:pb-4">
+          <Keyboard3DInline variant="hero" />
+          <div className="pointer-events-none mt-1 max-w-full rounded-full border border-border bg-card/85 px-3.5 py-1.5 text-center font-mono text-[11px] text-muted-foreground backdrop-blur-md">
             {activeSkill ? (
               <span>
                 <strong className="text-foreground">{activeSkill.name}</strong> — {activeSkill.note}

@@ -63,16 +63,16 @@ export function Navbar() {
             : "bg-transparent py-3.5 sm:py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 sm:gap-3 sm:px-6 lg:px-8">
           <a
             href="#top"
             onClick={() => soundEngine.playClick()}
-            className="flex min-w-0 items-center gap-2.5 text-sm font-semibold tracking-tight text-foreground"
+            className="flex min-w-0 items-center gap-2 text-[13px] font-semibold tracking-tight text-foreground sm:gap-2.5 sm:text-sm"
           >
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-border bg-card font-mono text-[11px] font-bold text-foreground">
               KC
             </span>
-            <span className="truncate">Kanishka Chaudhary</span>
+            <span className="whitespace-nowrap">Kanishka Chaudhary</span>
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
@@ -96,14 +96,14 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="relative flex items-center gap-2">
+          <div className="relative flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* Sound Toggle */}
             <button
               type="button"
               onClick={toggleSound}
               aria-label={soundEnabled ? "Mute sound effects" : "Enable sound effects"}
               title={soundEnabled ? "Sound effects on" : "Sound effects muted"}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-card/80 text-foreground backdrop-blur transition hover:border-foreground/30"
+              className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-card/80 text-foreground backdrop-blur transition hover:border-foreground/30 sm:h-9 sm:w-9"
             >
               {soundEnabled ? (
                 <Volume2 className="h-4 w-4" />
@@ -119,7 +119,7 @@ export function Navbar() {
                 onClick={handleThemeBtnClick}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
                 title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-                className="grid h-9 w-9 place-items-center rounded-lg border border-border bg-card/80 text-foreground backdrop-blur transition hover:border-foreground/30"
+                className="grid h-8 w-8 place-items-center rounded-lg border border-border bg-card/80 text-foreground backdrop-blur transition hover:border-foreground/30 sm:h-9 sm:w-9"
               >
                 {isDark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
               </button>
@@ -181,7 +181,7 @@ export function Navbar() {
                 setDrawerOpen((prev) => !prev);
               }}
               aria-label={drawerOpen ? "Close menu" : "Open menu"}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card/80 px-3 text-xs font-medium text-foreground backdrop-blur transition hover:border-foreground/30"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-card/80 px-2.5 text-xs font-medium text-foreground backdrop-blur transition hover:border-foreground/30 sm:h-9 sm:gap-2 sm:px-3"
             >
               <span>{drawerOpen ? "Close" : "Menu"}</span>
               {drawerOpen ? <X className="h-4 w-4" /> : <Equal className="h-4 w-4" />}

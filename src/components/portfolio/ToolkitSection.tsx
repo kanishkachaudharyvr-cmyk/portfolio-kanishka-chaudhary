@@ -9,6 +9,7 @@ import {
 } from "@/data/portfolio";
 import { usePortfolioUI } from "@/context/PortfolioUIContext";
 import { soundEngine } from "@/lib/sound-effects";
+import { Keyboard3DInline } from "@/components/portfolio/Keyboard3DInline";
 
 export function ToolkitSection() {
   const [activeTab, setActiveTab] = useState<"All" | ToolkitCategory>("All");
@@ -36,12 +37,12 @@ export function ToolkitSection() {
             (hint: hover, tap, or press a key)
           </p>
 
-          {/* Category Filter Tabs */}
+          {/* Category Filter Tabs (2x2 balanced grid on mobile, inline row on sm+) */}
           <div className="mt-6 flex justify-center">
             <div
               role="tablist"
               aria-label="Toolkit categories"
-              className="inline-flex flex-wrap justify-center gap-1.5 rounded-xl border border-border bg-card/85 p-1.5 backdrop-blur-md"
+              className="grid w-full max-w-md grid-cols-2 gap-1.5 rounded-xl border border-border bg-card/85 p-1.5 backdrop-blur-md sm:inline-flex sm:w-auto sm:max-w-none"
             >
               {TOOLKIT_TABS.map((tab) => {
                 const active = activeTab === tab;
@@ -60,7 +61,7 @@ export function ToolkitSection() {
                           : TOOLKIT_ITEMS.find((i) => i.category === tab) || null;
                       setActiveSkill(first);
                     }}
-                    className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
+                    className={`rounded-lg px-3 py-2 text-xs font-medium transition sm:px-3.5 sm:py-1.5 ${
                       active
                         ? "bg-foreground text-background shadow-xs"
                         : "text-muted-foreground hover:text-foreground"
@@ -74,8 +75,8 @@ export function ToolkitSection() {
           </div>
         </div>
 
-        {/* Left Floating Readout + Open Stage for the 3D WebGL Keyboard */}
-        <div className="mt-8 grid items-center gap-6 sm:mt-10 lg:min-h-[340px] lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
+        {/* Left Floating Readout + Inline Mobile / Fixed Desktop 3D Stage */}
+        <div className="mt-8 grid items-center gap-4 sm:mt-10 sm:gap-6 lg:min-h-[340px] lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
           <div className="glass-panel rounded-2xl border border-border p-5 text-center sm:p-6 lg:text-left">
             <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
               <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -110,8 +111,10 @@ export function ToolkitSection() {
             </div>
           </div>
 
-          {/* Dedicated stage letting the scroll-choreographed Three.js keyboard sit cleanly on both mobile and desktop */}
-          <div className="h-[240px] sm:h-[280px] lg:h-[320px]" />
+          {/* Inline mobile stage + open desktop stage for the Three.js keyboard */}
+          <div className="lg:h-[320px]">
+            <Keyboard3DInline variant="showcase" />
+          </div>
         </div>
 
         {/* Complete Kinetic Pill Strip for all 33 tools & disciplines */}
